@@ -25,5 +25,7 @@ module.exports = {
 
   getDb: () => {
     return database;
-  }
+  },
+
+  close: () => client.close()
 };
