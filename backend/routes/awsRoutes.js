@@ -1,7 +1,5 @@
 const express = require("express");
-const database = require("../connect");
-const ObjectId = require("mongodb").ObjectId;
-const jwt = require("jsonwebtoken");
+const verifyToken = require("../middleware/verifyToken");
 require("dotenv").config({ path: "./config.env" });
 
 //this labiry for Amazon (aws) storge to make new and get also delete subject (image) for our user and his habit.
@@ -124,32 +122,6 @@ awsRoutes
         .json({ message: "Failed to delete image", error: error.message });
     }
   });
-
-// تقوم الدالة باخذ رمز تاكيد جلسة مسجل الدخول ثم تضيفة
-//  الى جميع المسارات لكي تعطي الاذن او التصريح
-//  حتى يمكن للمستخدم استخدام المسارات
-//  اي بمعنى الروءية والتعديل على معلوماتة الخ ت
-function verifyToken(request, response, next) {
-  const authHeader = request.headers["authorization"];
-
-  // Format: "Bearer tokenvalue"
-  const token = authHeader && authHeader.split(" ")[1];
-  console.log(request);
-  if (!token) {
-    return response
-      .status(401)
-      .json({ message: "Token is missing or not provided" });
-  }
-
-  jwt.verify(token, process.env.SECRETKEY, (error, user) => {
-    if (error) {
-      return response.status(403).json({ message: "Invalid token" });
-    }
-
-    request.user = user;
-    next();
-  });
-}
 
 // Helper function to sanitize filenames
 function sanitizeFilename(filename) {
