@@ -1,243 +1,86 @@
-# 🧠 Habit Tracker – Full Stack MERN Project
+# Habit Tracker
 
-A full-stack **Habit Tracker Application** built using the **MERN (MongoDB, AWS, Express, React, Vite, Node.js)** stack.  
-The app helps users build positive habits, track their daily progress, and visualize personal growth over time.
-The User can add image to the habit, the image upload to AWS, the database generte Id to the image. the Id will be sent to MongoDB.
+[![CI](https://github.com/taifjalo/fullstackproject/actions/workflows/ci.yml/badge.svg)](https://github.com/taifjalo/fullstackproject/actions/workflows/ci.yml)
 
----
+A full-stack web application for building habits: sign up, log in, add habits and attach images to them.
+Individual project for the course *Web-sovelluskehitys* (TX00EY23-3009) at Metropolia University of Applied Sciences.
 
-## 📘 Course Information
+## What it does
 
-**Course:** Web-sovelluskehitys (TX00EY23-3009)  
-**Student:** Taif Jalo  
+- Create an account and log in. Passwords are hashed with bcrypt and sessions use JWT.
+- Add habits and see them in the browser.
+- Attach an image to a habit. The image goes to AWS S3 and its id is saved in MongoDB.
+- Each user can reach only their own account and habits. Apart from sign-up and login, every route requires a valid token.
 
+Changing and deleting a habit are available in the REST API. The profile page shows sample numbers for streaks.
 
-
-## 🚀 Overview
-
-The **Habit Tracker** app allows users to:
-- Create an account and securely log in.
-- Add, update, or delete habits.
-- Add image to habits.
-- Track daily/weekly progress.
-- Visualize their streaks and completion rates.
-- Stay motivated through a simple, modern interface.
-
-
-## 🧩 Tech Stack
+## Tech stack
 
 | Layer | Technology |
-|-------|-------------|
-| **Frontend** | React, HTML5, CSS3, JavaScript |
-| **Backend** | Node.js, Express.js |
-| **Database** | MongoDB Atlas |
-| **Authentication** | JWT (JSON Web Token), bcrypt |
-| **Version Control** | Git & GitHub |
-| **Deployment (optional)** | Render / Vercel / Netlify |
+|---|---|
+| Front end | React 19, Vite, React Router, Axios |
+| Back end | Node.js, Express 5 |
+| Database | MongoDB |
+| Files | AWS S3 |
+| Login | JWT, bcrypt |
+| Tests and CI | Node.js test runner, GitHub Actions with a MongoDB 7 service |
 
+## Tests
 
-
-## 🛠️ Installation & Setup Guide
-
-Follow these steps to run the project locally on your machine.
-
-### 1. Clone the repository
-```bash
-git clone https://github.com/taifjalo/fullstackproject.git
-cd fullstackproject
-````
-
-### 2. Install dependencies
-
-Install all required packages for both backend and frontend.
-
-```bash
-# Install backend dependencies
-cd backend
-npm install
-
-# Install frontend dependencies
-cd ../frontend
-npm install
-```
-
-### 3. Configure environment variables
-
-Create a file named `backend/.config.env` with the following placeholder content:
-
-```
-
-```
-
-> ⚠️ **Important Note:**
-> This file contains sensitive keys and **must never be pushed to GitHub**.
-> It is already safely ignored in `.gitignore`.
-
----
-
-## ▶️ Running the Application
-
-### Run backend server
+12 API tests cover login, access control and the habit routes. GitHub Actions runs them and builds the front end on every push.
 
 ```bash
 cd backend
-node server
+npm ci
+npm test        # needs MongoDB, see ATLAS_URI below
 ```
 
-Backend runs on: **[http://localhost:3000](http://localhost:3000)**
+The access control, the tests and the CI workflow were made with Claude Code.
 
-### Run frontend (if separate React app)
+## Run it locally
 
 ```bash
-cd frontend
-npm run dev
-```
-
-Frontend runs on: **[http://localhost:5173](http://localhost:5173)**
-
----
-
-## 📂 Folder Structure
-
-```
-fullstackproject/
-│
-├── backend/
-│   ├── config.env           # Environment variables (ignored by Git)
-│   ├── server.js            # Express server entry point
-│   ├── routes/              # Express route handlers
-│   ├── crypto_password_login# Password Hashing
-│   ├── connect.js/          # MongoDB connection
-│   └── node_modules/        # Ignored in Git
-│
-├── frontend/
-│   ├── src/
-│   │   ├── App.js           # React root component
-│   │   ├── index.js         # React entry point
-│   │   ├── components/      # Reusable UI components
-│   │   ├── pages/           # Main page views
-│   │   ├── styles/          # CSS and styling files
-│   │   └── api.js/        # API requests to backend
-│   ├── public/              # Static assets
-│   └── node_modules/        # Ignored in Git
-│
-├── .gitignore               # Ignore secrets, node_modules, logs
-├── package.json             # Project dependencies
-└── README.md                # Documentation
-```
-
----
-
-## 🧪 Example Usage
-
-1. **Register or Log In** using a secure account.
-2. **Add new habits** (e.g., “Exercise”, “Read”, “Meditate”).
-3. **Mark habits as completed** for the day.
-4. **Track progress** with graphs and streak counts.
-5. **Stay consistent** and build a daily routine!
-
----
-
-## 🎯 Learning Goals
-
-This project demonstrates mastery of:
-
-* Full-stack JavaScript development with **MERN**
-* RESTful API architecture
-* CRUD operations with MongoDB
-* Secure authentication and authorization
-* Environmental variable management and Git best practices
-* Clean frontend design and responsive layout
-* Practical use of Git, GitHub, and project deployment
-
----
-
-## 🔒 Security & Git Best Practices
-
-* `.gitignore` excludes:
-
-  * `node_modules/`
-  * `backend/config.env` and sensitive configuration files
-* Passwords are **hashed with bcrypt**.
-* JWT tokens protect API endpoints.
-* Secrets are **never committed** to Git history.
-
----
-
-## 🧹 Cleaning Repository (Completed)
-
-Large files and secrets were removed from history using **BFG Repo-Cleaner** to ensure:
-
-* No private data remains in Git history.
-* Repository size is minimized.
-* Proper security hygiene is maintained.
-
----
-
-## 🧠 Future Improvements
-
-* 📱 Mobile responsiveness and offline support
-* 🔔 Notifications or email reminders
-* 📊 Analytics dashboard
-* 🎨 Dark/light mode toggle
-* 🌍 Deployment to cloud platforms (Render, Vercel)
-
----
-
-## 👨‍💻 Author
-
-**Taif Jalo**
-📧 *[taifjalo0@gmail.com](mailto:taifjalo0@gmail.com)*
-🌐 [GitHub Profile](https://github.com/taifjalo)
-
----
-
-## 🏁 License
-
-This project is licensed under the **MIT License**.
-You are free to use, modify, and distribute it for educational purposes.
-
----
-
-## 🧾 Git Commands Reference
-
-These were used during development and cleanup:
-
-```bash
-# Clone repository
 git clone https://github.com/taifjalo/fullstackproject.git
-
-# Stage and commit changes
-git add .
-git commit -m "Commit message here"
-
-# Push changes
-git push origin main
-
-# Remove large or sensitive files from history (BFG)
-java -jar C:\tools\bfg.jar --delete-files config.env --delete-folders node_modules
-
-# Clean Git history
-git reflog expire --expire=now --all
-git gc --prune=now --aggressive
-git push --force
+cd fullstackproject/backend && npm install
+cd ../frontend && npm install
 ```
 
----
+Create the environment file `backend/config.env`. It is not part of the repository.
 
-⭐ **If you found this project useful, please give it a star on GitHub!**
+```
+ATLAS_URI=mongodb://127.0.0.1:27017
+SECRETKEY=<a long random string>
+AWS_ACCESS_KEY=<your key>
+AWS_SECRET_KEY=<your secret>
+```
 
-````
-
----
-
-✅ **How to use:**  
-Copy everything above exactly into your `README.md` file in your project root (`fullstackproject/README.md`).  
-Then run the following in PowerShell or VS Code terminal:
+Start the back end and the front end in two terminals:
 
 ```bash
-git add README.md
-git commit -m "Add final README for fullstackproject submission"
-git push origin main
-````
+cd backend && node server     # http://localhost:5000
+cd frontend && npm run dev    # http://localhost:5173
+```
 
+## Structure
+
+```
+backend/
+  app.js            Express app and routes
+  server.js         starts the server
+  middleware/       token check
+  routes/           users, habits, images
+  test/             API tests
+frontend/
+  src/pages/        page views
+  src/components/   reusable UI components
+  src/api.js        calls to the back end
+```
+
+## Next steps
+
+- Edit and delete buttons in the user interface
+- Real streak calculation from saved completions
+
+## Author
+
+Taif Jalo · [github.com/taifjalo](https://github.com/taifjalo)
